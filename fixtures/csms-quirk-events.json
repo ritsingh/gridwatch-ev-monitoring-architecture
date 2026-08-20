@@ -1,0 +1,31 @@
+{
+  "out_of_order_batch": {
+    "delivery_id": "dlv-003",
+    "events": [
+      { "type": "session", "event": "session.stop", "charger_id": "C-IN-0007-A", "connector_id": "1", "session_id": "sess-in-44a", "start_meter_wh": 4810000, "stop_meter_wh": 4821667, "ts": "2026-06-09T14:32:21+05:30" },
+      { "type": "status", "charger_id": "C-IN-0007-A", "connector_id": "1", "status": "Available", "ts": "2026-06-09T14:33:40+05:30" },
+      { "type": "status", "charger_id": "C-IN-0007-A", "connector_id": "1", "status": "Charging", "ts": "2026-06-09T14:31:50+05:30" },
+      { "type": "session", "event": "session.start", "charger_id": "C-IN-0007-A", "connector_id": "1", "session_id": "sess-in-44a", "start_meter_wh": 4810000, "ts": "2026-06-09T14:25:02+05:30" }
+    ]
+  },
+  "duplicate_delivery": {
+    "delivery_id": "dlv-002",
+    "events": [
+      { "type": "session", "event": "session.stop", "charger_id": "C-DE-0003-A", "connector_id": "1", "session_id": "sess-de-99x", "start_meter_wh": 9930120, "stop_meter_wh": 9971540, "ts": "2026-06-09T23:14:58+02:00" }
+    ]
+  },
+  "meter_reset_batch": {
+    "delivery_id": "dlv-004",
+    "events": [
+      { "type": "session", "event": "session.stop", "charger_id": "C-IN-0012-A", "connector_id": "1", "session_id": "sess-in-77c", "start_meter_wh": 12044990, "stop_meter_wh": 31200, "ts": "2026-06-09T18:40:12+05:30" }
+    ]
+  },
+  "malformed_page": {
+    "site_id": "S-DE-0003",
+    "server_time": "2026-06-09T23:15:02+02:00",
+    "events": [
+      { "type": "meter_value", "charger_id": "C-DE-0003-A", "connector_id": "1", "energy_register_wh": null, "power_w": 0, "ts": "2026-06-09T23:14:58+02:00" },
+      { "type": "status", "charger_id": "C-DE-0003-A", "ts": "2026-06-09T23:14:58+02:00" }
+    ]
+  }
+}

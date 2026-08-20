@@ -1,0 +1,8 @@
+{
+  "_note": "Demo output of the architecture's asynchronous geocoding enrichment step. The vendor feed itself does not contain coordinates.",
+  "geocodes": [
+    { "site_id": "S-IN-0007", "lat": 28.5708, "lon": 77.3261, "provider": "demo-static-geocoder", "confidence": 0.95 },
+    { "site_id": "S-IN-0012", "lat": 12.9964, "lon": 77.6969, "provider": "demo-static-geocoder", "confidence": 0.92 },
+    { "site_id": "S-DE-0003", "lat": 48.7835, "lon": 9.1827, "provider": "demo-static-geocoder", "confidence": 0.93 }
+  ]
+}

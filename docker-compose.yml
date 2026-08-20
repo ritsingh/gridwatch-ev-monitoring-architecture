@@ -1,0 +1,72 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: gridwatch-postgres
+    environment:
+      POSTGRES_USER: gridwatch
+      POSTGRES_PASSWORD: gridwatch
+      POSTGRES_DB: gridwatch
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gridwatch -d gridwatch"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  localstack:
+    image: localstack/localstack:3
+    container_name: gridwatch-localstack
+    environment:
+      SERVICES: s3,sqs
+      DEFAULT_REGION: ap-south-1
+    ports:
+      - "4566:4566"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:4566/_localstack/health | grep -q 's3' || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  terraform:
+    image: hashicorp/terraform:1.8
+    container_name: gridwatch-terraform
+    working_dir: /workspace
+    volumes:
+      - ./infra/terraform:/workspace
+    environment:
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+      AWS_DEFAULT_REGION: ap-south-1
+    depends_on:
+      localstack:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    command: >
+      "terraform init -input=false &&
+       terraform apply -auto-approve -input=false"
+
+  app:
+    build: .
+    container_name: gridwatch-app
+    environment:
+      PORT: 3000
+      DATABASE_URL: postgres://gridwatch:gridwatch@postgres:5432/gridwatch
+      WEBHOOK_SHARED_SECRET: dev-shared-secret
+      AUTO_INGEST_DEMO: "true"
+      DEMO_VENDOR_BASE_URL: http://localhost:3000/fake-vendor
+      VENDOR_RETRY_BASE_MS: 250
+      VENDOR_RETRY_MAX_MS: 3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      terraform:
+        condition: service_completed_successfully
+
+volumes:
+  pgdata:

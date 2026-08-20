@@ -1,0 +1,18 @@
+{
+  "name": "gridwatch-hardest-slice",
+  "version": "1.0.0",
+  "description": "GridWatch take-home: reliable CSMS ingestion, state convergence and PostGIS query slice",
+  "type": "module",
+  "main": "src/server.mjs",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check src/server.mjs && find src tests -name '*.mjs' -print0 | xargs -0 -n1 node --check"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
